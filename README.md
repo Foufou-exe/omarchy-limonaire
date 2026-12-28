@@ -11,7 +11,7 @@ Pastille et carte média pour la barre [Omarchy](https://omarchy.org), sur le mo
 ## Installation
 
 ```bash
-omarchy plugin add git@github.com:Foufou-exe/omarchy-nowplaying.git --enable
+omarchy plugin add https://github.com/Foufou-exe/omarchy-nowplaying.git --enable
 ```
 
 ## Utilisation
@@ -44,3 +44,7 @@ omarchy restart shell                 # applique une modification
 ```
 
 `check.sh` demande Omarchy et Node.
+
+## Licence
+
+[MIT](LICENSE). `PlayerPopup.qml` est adapté d'Omarchy : voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
