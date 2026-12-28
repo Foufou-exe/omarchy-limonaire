@@ -53,6 +53,19 @@ test("proxies and empty players are ignored", () => {
   assert.equal(Model.pickPlayer([player({ dbusName: "org.mpris.MediaPlayer2.playerctld" }), player({ trackTitle: "" })], ""), null)
 })
 
+test("starting a player pauses the others on this computer", () => {
+  const playing = (dbusName, over) => player({ dbusName, isPlaying: true, canPause: true, ...over })
+  const started = playing("new")
+  const other = playing("other")
+  const idle = playing("idle", { isPlaying: false })
+  const phone = playing("org.mpris.MediaPlayer2.kdeconnect.x")
+  const proxy = playing("org.mpris.MediaPlayer2.playerctld")
+  const stuck = playing("stuck", { canPause: false })
+  assert.deepEqual(Model.playersToPause([started, other, idle, phone, proxy, stuck], started), [other])
+  assert.deepEqual(Model.playersToPause([started, other, phone], phone), [])
+  assert.deepEqual(Model.playersToPause([started, other, proxy], proxy), [])
+})
+
 test("times and progress", () => {
   assert.equal(Model.formatTime(30), "00:30")
   assert.equal(Model.formatTime(188), "03:08")

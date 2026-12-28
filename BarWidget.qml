@@ -38,8 +38,18 @@ BarWidget {
   readonly property color tint: quantizer.colors.length > 0 ? shade(quantizer.colors) : Model.fallbackTint(source)
   property bool popupOpen: false
   property real lastWheel: 0
+  // What was already playing when the widget loaded is left as it is.
+  property bool settled: false
 
   function close() { popupOpen = false }
+
+  // The player that started last takes the pill, and the others pause.
+  function started(newest) {
+    preferredKey = Model.keyOf(newest)
+    if (!settled || !setting("pauseOthers", true)) return
+    var others = Model.playersToPause(players, newest)
+    for (var i = 0; i < others.length; i++) others[i].pause()
+  }
 
   // The cover's most colourful tone, darkened until white text reads on it.
   function shade(colors) {
@@ -77,13 +87,19 @@ BarWidget {
 
   PwObjectTracker { objects: root.sink ? [root.sink] : [] }
 
-  // The player that started last takes the pill.
+  Timer {
+    interval: 1500
+    running: true
+    onTriggered: root.settled = true
+  }
+
+  // A player can start by changing state or by appearing already playing.
   Instantiator {
     model: Mpris.players
     delegate: Connections {
       required property var modelData
       target: modelData
-      function claim() { if (modelData.isPlaying) root.preferredKey = Model.keyOf(modelData) }
+      function claim() { if (modelData.isPlaying) root.started(modelData) }
       function onIsPlayingChanged() { claim() }
       Component.onCompleted: claim()
     }

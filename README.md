@@ -27,6 +27,15 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 - Open the card from the keyboard: `omarchy-shell limonaire toggle`
 - Remove it from the bar: `omarchy plugin disable thibaut.limonaire`
 
+### One thing at a time
+
+When a player starts, the plugin pauses the others on this computer (never your phone). To turn that off: `omarchy bar set thibaut.limonaire pauseOthers false --json`.
+
+A browser shows all its tabs as a single player, so pausing one tab when another starts is up to the browser:
+
+- **Firefox, Zen:** set `media.audioFocus.management` to `true` in `about:config`.
+- **Chrome, Chromium:** add `AudioFocusEnforcement` to the `--enable-features=` line of `~/.config/chrome-flags.conf` (or `chromium-flags.conf`).
+
 ## Development
 
 | File | Role |
@@ -73,6 +82,15 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 
 - Ouvrir la carte au clavier : `omarchy-shell limonaire toggle`
 - Retirer de la barre : `omarchy plugin disable thibaut.limonaire`
+
+### Un seul son à la fois
+
+Quand un lecteur démarre, le plugin met les autres en pause sur cet ordinateur (jamais ton téléphone). Pour le désactiver : `omarchy bar set thibaut.limonaire pauseOthers false --json`.
+
+Un navigateur présente tous ses onglets comme un seul lecteur : mettre un onglet en pause quand un autre démarre dépend donc du navigateur.
+
+- **Firefox, Zen :** passe `media.audioFocus.management` à `true` dans `about:config`.
+- **Chrome, Chromium :** ajoute `AudioFocusEnforcement` à la ligne `--enable-features=` de `~/.config/chrome-flags.conf` (ou `chromium-flags.conf`).
 
 ### Développement
 

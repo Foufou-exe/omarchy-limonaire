@@ -73,6 +73,18 @@ function pickPlayer(players, preferredKey) {
   return best
 }
 
+// What to pause when `starter` begins to play: one thing at a time on this
+// computer. The phone is left alone, in both directions.
+function playersToPause(players, starter) {
+  var others = []
+  if (!starter || isProxy(starter) || isRemote(starter)) return others
+  for (var i = 0; i < players.length; i++) {
+    var p = players[i]
+    if (p && p !== starter && p.isPlaying && p.canPause && !isProxy(p) && !isRemote(p)) others.push(p)
+  }
+  return others
+}
+
 function hostOf(url) {
   var match = /^https?:\/\/(?:[^\/?#@]*@)?([^\/?#:]+)/i.exec(String(url || ""))
   return match ? match[1].toLowerCase() : ""
@@ -162,7 +174,7 @@ function progress(position, length) {
 if (typeof module !== "undefined") {
   module.exports = {
     glyph: glyph, fallbackTint: fallbackTint, isProxy: isProxy, isRemote: isRemote,
-    pickPlayer: pickPlayer, keyOf: keyOf, hostOf: hostOf, detectSource: detectSource,
+    pickPlayer: pickPlayer, playersToPause: playersToPause, keyOf: keyOf, hostOf: hostOf, detectSource: detectSource,
     cleanText: cleanText, deviceLabel: deviceLabel, safeArtUrl: safeArtUrl, formatTime: formatTime, usableLength: usableLength, progress: progress
   }
 }
