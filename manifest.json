@@ -5,6 +5,8 @@
   "version": "0.1.0",
   "author": "Foufou-exe",
   "description": "Phone-style media pill and player card for the bar",
+  "license": "MIT",
+  "homepage": "https://github.com/Foufou-exe/omarchy-limonaire",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {

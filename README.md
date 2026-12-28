@@ -4,7 +4,7 @@
 
 A phone-style media pill and player card for the [Omarchy](https://omarchy.org) bar. A *limonaire* is the French mechanical organ that played at fairgrounds.
 
-![The open card, with demo data](preview.png)
+![The pill on the bar and the player card, with demo data](preview.png)
 
 - **Pill:** site or app logo, scrolling title, colour taken from the cover.
 - **Card:** cover as background, wavy progress bar, play / pause, next, previous, shuffle.
@@ -16,6 +16,12 @@ A phone-style media pill and player card for the [Omarchy](https://omarchy.org) 
 omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 ```
 
+## Requirements
+
+- Omarchy with its Quickshell shell (tested on 4.6.3). No extra packages.
+- Cover art is loaded from the address the player gives (a local file, an `https` or a `data:` image). The plugin makes no other network request and writes no files.
+- Clicking the output icon runs `omarchy-shell shell toggle omarchy.audio`.
+
 ## Usage
 
 | On the pill | Effect |
@@ -26,6 +32,7 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 
 - Open the card from the keyboard: `omarchy-shell limonaire toggle`
 - Remove it from the bar: `omarchy plugin disable foufou-exe.limonaire`
+- Uninstall it: `omarchy plugin remove foufou-exe.limonaire`
 
 ### One thing at a time
 
@@ -72,6 +79,12 @@ Pastille et carte média pour la barre [Omarchy](https://omarchy.org), sur le mo
 omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 ```
 
+### Prérequis
+
+- Omarchy avec son shell Quickshell (testé en 4.6.3). Aucun paquet en plus.
+- La pochette est chargée depuis l'adresse donnée par le lecteur (fichier local, image `https` ou `data:`). Le plugin ne fait aucune autre requête réseau et n'écrit aucun fichier.
+- Un clic sur l'icône de sortie audio lance `omarchy-shell shell toggle omarchy.audio`.
+
 ### Utilisation
 
 | Geste sur la pastille | Effet |
@@ -82,6 +95,7 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 
 - Ouvrir la carte au clavier : `omarchy-shell limonaire toggle`
 - Retirer de la barre : `omarchy plugin disable foufou-exe.limonaire`
+- Désinstaller : `omarchy plugin remove foufou-exe.limonaire`
 
 ### Un seul son à la fois
 
