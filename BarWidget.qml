@@ -37,16 +37,52 @@ BarWidget {
   readonly property bool hasMedia: title !== "" || artist !== ""
   readonly property color tint: quantizer.colors.length > 0 ? shade(quantizer.colors) : Model.fallbackTint(source)
   property bool popupOpen: false
+  property bool menuOpen: false
   property real lastWheel: 0
   // What was already playing when the widget loaded is left as it is.
   property bool settled: false
 
-  function close() { popupOpen = false }
+  // Choices made in the menu show at once and are written to shell.json a
+  // moment later: each write stalls the shell, so several clicks share one.
+  property var unsaved: ({})
+  readonly property var options: Model.readOptions(settings, unsaved)
+
+  readonly property color barColor: options.barColor === "cover" ? skin.coverAccent(tint) : skin.accent
+  readonly property int titleWidth: ({ icon: 0, short: 90, normal: 150, long: 240 })[options.titleSize]
+
+  function close() {
+    popupOpen = false
+    menuOpen = false
+  }
+
+  // One popup at a time. Closing the other first keeps the bar's claim on the
+  // one that opens.
+  function toggleCard() {
+    menuOpen = false
+    popupOpen = !popupOpen
+  }
+
+  function toggleMenu() {
+    popupOpen = false
+    menuOpen = !menuOpen
+  }
+
+  function choose(changes) {
+    unsaved = Object.assign({}, unsaved, changes)
+    saveTimer.restart()
+  }
+
+  function save() {
+    if (!bar || !bar.shell || typeof bar.shell.updateEntryInline !== "function") return
+    bar.shell.updateEntryInline(moduleName, Model.settingsToSave(settings, unsaved))
+  }
+
+  onSettingsChanged: if (!saveTimer.running) unsaved = ({})
 
   // The player that started last takes the pill, and the others pause.
   function started(newest) {
     preferredKey = Model.keyOf(newest)
-    if (!settled || !setting("pauseOthers", true)) return
+    if (!settled || !options.pauseOthers) return
     var others = Model.playersToPause(players, newest)
     for (var i = 0; i < others.length; i++) others[i].pause()
   }
@@ -75,17 +111,32 @@ BarWidget {
     return Model.deviceLabel(description)
   }
 
-  onPlayerChanged: if (!player) popupOpen = false
+  onPlayerChanged: if (!player) close()
 
-  // `omarchy-shell limonaire toggle` opens the card, for a key binding.
+  // `omarchy-shell limonaire toggle` opens the card and `customize` the menu,
+  // for key bindings.
   IpcHandler {
     target: "limonaire"
-    function toggle(): void { if (root.hasMedia) root.popupOpen = !root.popupOpen }
+    function toggle(): void { if (root.hasMedia) root.toggleCard() }
+    function customize(): void { if (root.hasMedia) root.toggleMenu() }
+  }
+
+  Look {
+    id: skin
+    theme: root.options.theme
+    tint: root.tint
+    barInk: root.bar ? root.bar.barForeground : "white"
   }
 
   Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
 
   PwObjectTracker { objects: root.sink ? [root.sink] : [] }
+
+  Timer {
+    id: saveTimer
+    interval: 600
+    onTriggered: root.save()
+  }
 
   Timer {
     interval: 1500
@@ -131,8 +182,10 @@ BarWidget {
     anchors.centerIn: parent
     height: Math.min(root.barSize - 4, Style.space(22))
     width: root.vertical ? height : row.width + Style.space(18)
-    radius: height / 2
-    color: root.tint
+    radius: skin.pillRadius < 0 ? height / 2 : Math.min(skin.pillRadius, height / 2)
+    color: skin.pill
+    border.width: skin.pillRim.a > 0 ? 1 : 0
+    border.color: skin.pillRim
 
     Row {
       id: row
@@ -144,22 +197,26 @@ BarWidget {
         anchors.verticalCenter: parent.verticalCenter
         textFormat: Text.PlainText
         text: Model.glyph(root.source)
-        color: "white"
+        color: skin.pillInk
         font.family: Style.font.family
         font.pixelSize: Style.font.title
       }
 
       MarqueeText {
-        visible: !root.vertical
-        width: Math.min(textWidth, Style.space(150))
-        height: parent.height
+        visible: !root.vertical && root.titleWidth > 0
+        width: Math.min(textWidth, Style.space(root.titleWidth))
+        // Inside the pill's rim, so the fade doesn't paint over it.
+        height: parent.height - 4
+        anchors.verticalCenter: parent.verticalCenter
         text: root.title || root.artist
-        color: "white"
-        font.family: root.textFont
+        color: skin.pillInk
+        font.family: skin.omarchy ? skin.font : root.textFont
         font.pixelSize: Style.font.body
         font.weight: Font.DemiBold
-        fadeColor: pill.color
-        running: root.playing && !root.popupOpen && !root.underFullscreen
+        // A fade can't hide text behind a see-through pill.
+        fadeColor: pill.color.a < 0.99 ? "transparent" : pill.color
+        still: !root.options.scrollTitle
+        running: root.options.scrollTitle && root.playing && !root.popupOpen && !root.underFullscreen
           && !!root.bar && !root.bar.barHidden && !root.bar.sessionLocked
       }
     }
@@ -168,12 +225,14 @@ BarWidget {
   MouseArea {
     anchors.fill: parent
     cursorShape: Qt.PointingHandCursor
-    acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+    acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
     onClicked: function(mouse) {
       if (mouse.button === Qt.MiddleButton) {
         if (root.player) root.player.togglePlaying()
+      } else if (mouse.button === Qt.RightButton) {
+        root.toggleMenu()
       } else {
-        root.popupOpen = !root.popupOpen
+        root.toggleCard()
       }
     }
     onWheel: function(wheel) {
@@ -192,7 +251,10 @@ BarWidget {
     bar: root.bar
     owner: root
     open: root.popupOpen
-    surfaceColor: Qt.darker(root.tint, 1.6)
+    surfaceColor: skin.surface
+    cardRadius: skin.radius
+    rimColor: skin.rim
+    themeBorder: skin.omarchy
     cardHeight: Style.space(Model.usableLength(root.player) > 0 ? 188 : 140)
 
     PlayerCard {
@@ -202,9 +264,13 @@ BarWidget {
       artUrl: popup.visible ? root.artUrl : ""
       source: root.source
       deviceName: root.outputName()
-      textFont: root.textFont
+      textFont: skin.omarchy ? skin.font : root.textFont
+      look: skin
       playing: root.playing
       animate: popup.visible && root.playing
+      accent: root.barColor
+      waves: root.options.waves
+      scrollTitle: root.options.scrollTitle
       position: root.player && root.player.positionSupported ? root.player.position : 0
       length: Model.usableLength(root.player)
       canSeek: !!root.player && root.player.canSeek && root.player.positionSupported
@@ -226,5 +292,16 @@ BarWidget {
         if (root.bar) root.bar.run("omarchy-shell shell toggle omarchy.audio")
       }
     }
+  }
+
+  CustomizeMenu {
+    anchorItem: root
+    bar: root.bar
+    owner: root
+    open: root.menuOpen
+    options: root.options
+    strings: strings
+    onChosen: function(changes) { root.choose(changes) }
+    onResetRequested: root.choose(Model.defaultOptions())
   }
 }

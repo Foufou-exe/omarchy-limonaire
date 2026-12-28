@@ -11,6 +11,8 @@ Item {
   property alias font: label.font
   property color fadeColor: "transparent"
   property bool running: false
+  // A title that is never going to scroll ends in "…" instead of a cut.
+  property bool still: false
   readonly property real textWidth: Math.ceil(label.implicitWidth)
   readonly property bool overflowing: textWidth > width + 0.5
   readonly property color clear: Qt.rgba(fadeColor.r, fadeColor.g, fadeColor.b, 0)
@@ -23,6 +25,8 @@ Item {
     id: label
     textFormat: Text.PlainText
     text: root.text
+    width: root.still ? root.width : implicitWidth
+    elide: Text.ElideRight
     anchors.verticalCenter: parent.verticalCenter
   }
 
@@ -47,7 +51,7 @@ Item {
     anchors.right: parent.right
     width: Style.space(18)
     height: parent.height
-    visible: root.fadeColor.a > 0 && root.overflowing && label.x > root.width - root.textWidth + 1
+    visible: !root.still && root.fadeColor.a > 0 && root.overflowing && label.x > root.width - root.textWidth + 1
     gradient: Gradient {
       orientation: Gradient.Horizontal
       GradientStop { position: 0; color: root.clear }

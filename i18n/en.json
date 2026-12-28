@@ -1,4 +1,22 @@
 {
   "thisComputer": "This computer",
-  "phone": "Phone"
+  "phone": "Phone",
+  "customize": "Customize",
+  "titleSize": "Title on the bar",
+  "icon": "Icon only",
+  "short": "Short",
+  "normal": "Normal",
+  "long": "Long",
+  "cover": "Cover",
+  "theme": "Theme",
+  "dark": "Dark",
+  "barColor": "Progress bar colour",
+  "scrollTitle": "Scrolling title",
+  "waves": "Waves on the progress bar",
+  "pauseOthers": "Pause other players",
+  "reset": "Reset to defaults",
+  "light": "Light",
+  "omarchy": "Omarchy",
+  "glassDark": "Liquid Glass dark",
+  "glassLight": "Liquid Glass light"
 }

@@ -101,3 +101,19 @@ test("every language has every string", () => {
   const keys = (file) => Object.keys(JSON.parse(fs.readFileSync(path.join(dir, file)))).sort()
   for (const file of fs.readdirSync(dir)) assert.deepEqual(keys(file), keys("en.json"), file)
 })
+
+test("menu choices: unsaved beats saved beats default, nonsense is ignored", () => {
+  const read = Model.readOptions({ titleSize: "long", theme: "pink", pauseOthers: "false" }, { titleSize: "icon" })
+  assert.equal(read.titleSize, "icon")
+  assert.equal(read.theme, "cover")
+  assert.equal(read.pauseOthers, false)
+  assert.equal(read.waves, true)
+  assert.deepEqual(Model.readOptions(undefined, {}), Model.defaultOptions())
+})
+
+test("saving keeps unknown keys and leaves defaults out", () => {
+  const saved = { id: "x", mine: 1, titleSize: "long", waves: false }
+  assert.deepEqual(Model.settingsToSave(saved, { titleSize: "normal", theme: "glassDark" }),
+    { mine: 1, waves: false, theme: "glassDark" })
+  assert.deepEqual(Model.settingsToSave(saved, Model.defaultOptions()), { mine: 1 })
+})

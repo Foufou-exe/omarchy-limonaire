@@ -1,4 +1,22 @@
 {
   "thisComputer": "Cet ordinateur",
-  "phone": "Téléphone"
+  "phone": "Téléphone",
+  "customize": "Personnaliser",
+  "titleSize": "Titre dans la barre",
+  "icon": "Icône seule",
+  "short": "Court",
+  "normal": "Normal",
+  "long": "Long",
+  "cover": "Pochette",
+  "theme": "Thème",
+  "dark": "Sombre",
+  "barColor": "Couleur de la progression",
+  "scrollTitle": "Titre qui défile",
+  "waves": "Vagues sur la progression",
+  "pauseOthers": "Couper les autres lecteurs",
+  "reset": "Réinitialiser",
+  "light": "Clair",
+  "omarchy": "Omarchy",
+  "glassDark": "Liquid Glass sombre",
+  "glassLight": "Liquid Glass clair"
 }

@@ -24,6 +24,52 @@ var SITE_HOSTS = [
   ["twitch", ["twitch.tv"]]
 ]
 
+// The choices of the right-click menu. The first value of each is the default.
+var OPTIONS = {
+  titleSize: ["normal", "icon", "short", "long"],
+  theme: ["cover", "dark", "light", "omarchy", "glassDark", "glassLight"],
+  barColor: ["theme", "cover"],
+  scrollTitle: [true, false],
+  waves: [true, false],
+  pauseOthers: [true, false]
+}
+
+// shell.json is edited by hand too: anything unknown falls back to the default.
+function optionValue(name, value) {
+  if (value === "true") value = true
+  if (value === "false") value = false
+  return OPTIONS[name].indexOf(value) === -1 ? OPTIONS[name][0] : value
+}
+
+// Every choice as it applies now: picked but not yet saved, saved, or default.
+function readOptions(settings, unsaved) {
+  var result = {}
+  for (var name in OPTIONS) {
+    var value = unsaved && unsaved[name] !== undefined ? unsaved[name] : settings ? settings[name] : undefined
+    result[name] = optionValue(name, value)
+  }
+  return result
+}
+
+// The widget's whole shell.json entry, as the shell replaces it: defaults are
+// left out, keys the menu doesn't know are kept.
+function settingsToSave(settings, unsaved) {
+  var entry = {}
+  var key
+  for (key in settings) entry[key] = settings[key]
+  for (key in unsaved) entry[key] = unsaved[key]
+  delete entry.id
+  for (key in OPTIONS)
+    if (key in entry && optionValue(key, entry[key]) === OPTIONS[key][0]) delete entry[key]
+  return entry
+}
+
+function defaultOptions() {
+  var result = {}
+  for (var name in OPTIONS) result[name] = OPTIONS[name][0]
+  return result
+}
+
 function glyph(source) {
   return GLYPHS[source] || GLYPHS.media
 }
@@ -175,6 +221,7 @@ if (typeof module !== "undefined") {
   module.exports = {
     glyph: glyph, fallbackTint: fallbackTint, isProxy: isProxy, isRemote: isRemote,
     pickPlayer: pickPlayer, playersToPause: playersToPause, keyOf: keyOf, hostOf: hostOf, detectSource: detectSource,
+    readOptions: readOptions, settingsToSave: settingsToSave, defaultOptions: defaultOptions,
     cleanText: cleanText, deviceLabel: deviceLabel, safeArtUrl: safeArtUrl, formatTime: formatTime, usableLength: usableLength, progress: progress
   }
 }

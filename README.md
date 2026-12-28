@@ -8,6 +8,7 @@ A phone-style media pill and player card for the [Omarchy](https://omarchy.org) 
 
 - **Pill:** site or app logo, scrolling title, colour taken from the cover.
 - **Card:** cover as background, wavy progress bar, play / pause, next, previous, shuffle.
+- **Right-click menu:** six themes and a few settings, applied at once.
 - Works with any MPRIS player. YouTube is recognised by the page address (Firefox, Zen) or by the window title (Chromium).
 
 ## Install
@@ -19,7 +20,7 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 ## Requirements
 
 - Omarchy with its Quickshell shell (tested on 4.6.3). No extra packages.
-- Cover art is loaded from the address the player gives (a local file, an `https` or a `data:` image). The plugin makes no other network request and writes no files.
+- Cover art is loaded from the address the player gives (a local file, an `https` or a `data:` image). The plugin makes no other network request. The only thing it writes is its own entry in `~/.config/omarchy/shell.json`, with the choices made in the menu.
 - Clicking the output icon runs `omarchy-shell shell toggle omarchy.audio`.
 
 ## Usage
@@ -27,12 +28,25 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 | On the pill | Effect |
 | --- | --- |
 | Click | open the card |
+| Right click | customize |
 | Middle click | play / pause |
 | Scroll | next / previous track |
 
 - Open the card from the keyboard: `omarchy-shell limonaire toggle`
+- Open the menu from the keyboard: `omarchy-shell limonaire customize`
 - Remove it from the bar: `omarchy plugin disable foufou-exe.limonaire`
 - Uninstall it: `omarchy plugin remove foufou-exe.limonaire`
+
+### Customize
+
+| Setting | Choices |
+| --- | --- |
+| Theme | Cover (the default), Dark, Light, Omarchy, Liquid Glass dark, Liquid Glass light |
+| Title on the bar | icon only, short, normal, long |
+| Progress bar colour | the theme's, or the cover's |
+| Switches | scrolling title, waves, pause the other players |
+
+Only the Cover theme shows the cover behind the card. Omarchy follows your desktop theme's colours, font and corners. The Liquid Glass card is see-through only when your desktop theme's own popups are (such a theme blurs what is behind them); otherwise it stays nearly opaque, so what is behind never competes with the text.
 
 ### One thing at a time
 
@@ -51,6 +65,8 @@ A browser shows all its tabs as a single player, so pausing one tab when another
 | `PlayerCard.qml` | the card's content (title, buttons…) |
 | `WaveSeekBar.qml` | the progress bar and its waves |
 | `PlayerPopup.qml` | the card's window |
+| `CustomizeMenu.qml` | the right-click menu |
+| `Look.qml` | the colours of each theme |
 | `MarqueeText.qml` | the scrolling title |
 | `PlayerModel.js` | the pure logic: player, site, durations (tested) |
 | `i18n/` | the strings |
@@ -71,6 +87,7 @@ Pastille et carte média pour la barre [Omarchy](https://omarchy.org), sur le mo
 
 - **Pastille :** logo du site ou de l'appli, titre qui défile, couleur tirée de la pochette.
 - **Carte :** pochette en fond, barre de progression à vagues, lecture / pause, suivant, précédent, aléatoire.
+- **Menu au clic droit :** six thèmes et quelques réglages, appliqués tout de suite.
 - Lit tout lecteur MPRIS. YouTube est reconnu par l'adresse de la page (Firefox, Zen) ou par le titre de la fenêtre (Chromium).
 
 ### Installation
@@ -82,7 +99,7 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 ### Prérequis
 
 - Omarchy avec son shell Quickshell (testé en 4.6.3). Aucun paquet en plus.
-- La pochette est chargée depuis l'adresse donnée par le lecteur (fichier local, image `https` ou `data:`). Le plugin ne fait aucune autre requête réseau et n'écrit aucun fichier.
+- La pochette est chargée depuis l'adresse donnée par le lecteur (fichier local, image `https` ou `data:`). Le plugin ne fait aucune autre requête réseau. La seule chose qu'il écrit est sa propre entrée dans `~/.config/omarchy/shell.json`, avec les choix faits dans le menu.
 - Un clic sur l'icône de sortie audio lance `omarchy-shell shell toggle omarchy.audio`.
 
 ### Utilisation
@@ -90,12 +107,25 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 | Geste sur la pastille | Effet |
 | --- | --- |
 | Clic | ouvre la carte |
+| Clic droit | personnaliser |
 | Clic milieu | lecture / pause |
 | Molette | piste suivante / précédente |
 
 - Ouvrir la carte au clavier : `omarchy-shell limonaire toggle`
+- Ouvrir le menu au clavier : `omarchy-shell limonaire customize`
 - Retirer de la barre : `omarchy plugin disable foufou-exe.limonaire`
 - Désinstaller : `omarchy plugin remove foufou-exe.limonaire`
+
+### Personnalisation
+
+| Réglage | Choix |
+| --- | --- |
+| Thème | Pochette (par défaut), Sombre, Clair, Omarchy, Liquid Glass sombre, Liquid Glass clair |
+| Titre dans la barre | icône seule, court, normal, long |
+| Couleur de la progression | celle du thème, ou celle de la pochette |
+| Interrupteurs | titre qui défile, vagues, couper les autres lecteurs |
+
+Seul le thème Pochette affiche la pochette derrière la carte. Omarchy reprend les couleurs, la police et les coins du thème de ton bureau. La carte Liquid Glass n'est transparente que si les fenêtres volantes du thème du bureau le sont aussi (un tel thème floute ce qui est derrière) ; sinon elle reste quasi opaque, pour que rien derrière ne gêne la lecture.
 
 ### Un seul son à la fois
 

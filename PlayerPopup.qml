@@ -6,6 +6,8 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Widgets
 import qs.Commons
+import qs.Commons as Commons
+import qs.Ui
 
 PopupWindow {
   id: root
@@ -17,6 +19,10 @@ PopupWindow {
   property int cardWidth: Style.space(440)
   property int cardHeight: Style.space(188)
   property color surfaceColor: "#141416"
+  property real cardRadius: Style.space(32)
+  property color rimColor: "transparent"
+  // Draw the border the desktop's theme gives its own popups.
+  property bool themeBorder: false
   default property alias content: surface.data
 
   readonly property var anchorWindow: anchorItem ? anchorItem.QsWindow.window : null
@@ -76,7 +82,7 @@ PopupWindow {
   ClippingRectangle {
     id: surface
     anchors.fill: parent
-    radius: Style.space(32)
+    radius: root.cardRadius
     color: root.surfaceColor
 
     property real shown: root.open ? 1 : 0
@@ -93,5 +99,25 @@ PopupWindow {
     transformOrigin: !root.bar || root.bar.position === "top" ? Item.Top
       : root.bar.position === "bottom" ? Item.Bottom
       : root.bar.position === "left" ? Item.Left : Item.Right
+
+    // Above the card's content, which is added after these.
+    Rectangle {
+      z: 1
+      anchors.fill: parent
+      visible: !root.themeBorder && root.rimColor.a > 0
+      radius: root.cardRadius
+      color: "transparent"
+      border.width: 1
+      border.color: root.rimColor
+    }
+
+    BorderSurface {
+      z: 1
+      anchors.fill: parent
+      visible: root.themeBorder
+      radius: root.cardRadius
+      color: "transparent"
+      borderSpec: Border.localOrSurfaceSpec("popups", "border", Commons.Color.popups.border, Commons.Color.popups.border, Math.max(1, Style.space(2)))
+    }
   }
 }

@@ -7,9 +7,12 @@ Item {
 
   property real progress: 0
   property color accent: "#e5383b"
+  property color track: Qt.rgba(1, 1, 1, 0.38)
+  property color wave: Qt.rgba(1, 1, 1, 0.5)
   property bool playing: false
   property bool animate: false
   property bool interactive: false
+  property bool waves: true
   signal seekRequested(real ratio)
 
   // Room around the item for the thumb and its glow at both ends.
@@ -17,7 +20,7 @@ Item {
   property real dragRatio: -1
   readonly property real shown: dragRatio >= 0 ? dragRatio : progress
   property real phase: 0
-  property real swell: playing ? 1 : 0
+  property real swell: playing && waves ? 1 : 0
 
   Behavior on swell { NumberAnimation { duration: Style.duration(250); easing.type: Easing.OutCubic } }
 
@@ -26,13 +29,15 @@ Item {
     to: Math.PI * 2
     duration: 3200
     loops: Animation.Infinite
-    running: root.animate && !Style.reduceMotion
+    running: root.animate && root.waves && !Style.reduceMotion
   }
 
   onPhaseChanged: canvas.requestPaint()
   onShownChanged: canvas.requestPaint()
   onSwellChanged: canvas.requestPaint()
   onAccentChanged: canvas.requestPaint()
+  onTrackChanged: canvas.requestPaint()
+  onWaveChanged: canvas.requestPaint()
 
   Canvas {
     id: canvas
@@ -54,7 +59,7 @@ Item {
 
       var restStart = left + head + thumb + Style.space(7)
       if (restStart < right) {
-        ctx.strokeStyle = Qt.rgba(1, 1, 1, 0.38)
+        ctx.strokeStyle = root.track
         ctx.beginPath()
         ctx.moveTo(restStart, line)
         ctx.lineTo(right, line)
@@ -76,7 +81,7 @@ Item {
       }
 
       if (head > thumb) {
-        hill(0.05, root.phase, Style.space(11), Qt.rgba(1, 1, 1, 0.5))
+        hill(0.05, root.phase, Style.space(11), root.wave)
         hill(0.033, -root.phase, Style.space(9), root.accent)
       }
 

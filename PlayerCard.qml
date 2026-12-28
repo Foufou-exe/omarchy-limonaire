@@ -23,7 +23,10 @@ Item {
   property bool canNext: false
   property bool canShuffle: false
   property bool shuffle: false
-  property color accent: "#e5383b"
+  property Look look: Look {}
+  property color accent: look.accent
+  property bool waves: true
+  property bool scrollTitle: true
 
   signal playPauseRequested()
   signal previousRequested()
@@ -40,13 +43,13 @@ Item {
     id: button
     property string glyph: ""
     property bool round: true
-    property color ink: "white"
+    property color ink: root.look.ink
     signal clicked()
 
     width: Style.space(46)
     height: width
-    radius: width / 2
-    color: !round ? "transparent" : Qt.rgba(1, 1, 1, area.pressed ? 0.26 : area.containsMouse ? 0.19 : 0.12)
+    radius: Math.min(root.look.buttonRadius, width / 2)
+    color: !round ? "transparent" : root.look.fade(root.look.ink, root.look.buttonFill * (area.pressed ? 2.1 : area.containsMouse ? 1.6 : 1))
     scale: area.pressed ? 0.95 : 1
     Behavior on scale { NumberAnimation { duration: Style.duration(90); easing.type: Easing.OutCubic } }
 
@@ -73,11 +76,22 @@ Item {
     anchors.fill: parent
     crop: true
     cache: false
-    url: root.artUrl
+    visible: root.look.showCover
+    url: root.look.showCover ? root.artUrl : ""
   }
 
   Rectangle {
     anchors.fill: parent
+    visible: root.look.glass
+    gradient: Gradient {
+      GradientStop { position: 0; color: root.look.sheen }
+      GradientStop { position: 0.5; color: root.look.fade(root.look.sheen, 0) }
+    }
+  }
+
+  Rectangle {
+    anchors.fill: parent
+    visible: root.look.showCover
     gradient: Gradient {
       GradientStop { position: 0; color: "#66000000" }
       GradientStop { position: 0.45; color: "#85000000" }
@@ -92,7 +106,7 @@ Item {
     textFormat: Text.PlainText
     elide: Text.ElideRight
     text: root.deviceName
-    color: "white"
+    color: root.look.ink
     font.family: root.textFont
     font.pixelSize: Style.font.body
     font.weight: Font.DemiBold
@@ -116,7 +130,7 @@ Item {
       anchors.verticalCenter: parent.verticalCenter
       textFormat: Text.PlainText
       text: Model.glyph(root.source)
-      color: "white"
+      color: root.look.ink
       font.family: Style.font.family
       font.pixelSize: Style.font.title + Style.space(2)
     }
@@ -125,11 +139,12 @@ Item {
       width: Math.min(textWidth, root.width - Style.space(84))
       height: parent.height
       text: root.title && root.artist ? root.title + "  •  " + root.artist : root.title || root.artist
-      color: "white"
+      color: root.look.ink
       font.family: root.textFont
       font.pixelSize: Style.font.title
       font.weight: Font.DemiBold
-      running: root.animate
+      running: root.animate && root.scrollTitle
+      still: !root.scrollTitle
     }
   }
 
@@ -141,6 +156,9 @@ Item {
     visible: root.length > 0
     progress: Model.progress(root.position, root.length)
     accent: root.accent
+    track: root.look.track
+    wave: root.look.wave
+    waves: root.waves
     playing: root.playing
     animate: root.animate
     interactive: root.canSeek
@@ -153,7 +171,7 @@ Item {
     visible: root.length > 0
     textFormat: Text.PlainText
     text: Model.formatTime(root.position)
-    color: "#99ffffff"
+    color: root.look.mutedInk
     font.family: root.textFont
     font.pixelSize: Style.font.bodySmall
   }
@@ -164,7 +182,7 @@ Item {
     visible: root.length > 0
     textFormat: Text.PlainText
     text: Model.formatTime(root.length)
-    color: "#99ffffff"
+    color: root.look.mutedInk
     font.family: root.textFont
     font.pixelSize: Style.font.bodySmall
   }
