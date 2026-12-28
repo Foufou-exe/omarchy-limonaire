@@ -1,8 +1,8 @@
-# Now Playing
+# Limonaire
 
-[English](#now-playing) · [Français](#français)
+[English](#limonaire) · [Français](#français)
 
-A phone-style media pill and player card for the [Omarchy](https://omarchy.org) bar.
+A phone-style media pill and player card for the [Omarchy](https://omarchy.org) bar. A *limonaire* is the French mechanical organ that played at fairgrounds.
 
 ![The open card, with demo data](preview.png)
 
@@ -13,7 +13,7 @@ A phone-style media pill and player card for the [Omarchy](https://omarchy.org) 
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/Foufou-exe/omarchy-nowplaying.git --enable
+omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 ```
 
 ## Usage
@@ -24,8 +24,8 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-nowplaying.git --enable
 | Middle click | play / pause |
 | Scroll | next / previous track |
 
-- Open the card from the keyboard: `omarchy-shell nowplaying toggle`
-- Remove it from the bar: `omarchy plugin disable thibaut.nowplaying`
+- Open the card from the keyboard: `omarchy-shell limonaire toggle`
+- Remove it from the bar: `omarchy plugin disable thibaut.limonaire`
 
 ## Development
 
@@ -51,7 +51,7 @@ omarchy restart shell                 # applies a change
 
 ## Français
 
-Pastille et carte média pour la barre [Omarchy](https://omarchy.org), sur le modèle d'un téléphone.
+Pastille et carte média pour la barre [Omarchy](https://omarchy.org), sur le modèle d'un téléphone. Un limonaire est l'orgue mécanique des fêtes foraines.
 
 - **Pastille :** logo du site ou de l'appli, titre qui défile, couleur tirée de la pochette.
 - **Carte :** pochette en fond, barre de progression à vagues, lecture / pause, suivant, précédent, aléatoire.
@@ -60,7 +60,7 @@ Pastille et carte média pour la barre [Omarchy](https://omarchy.org), sur le mo
 ### Installation
 
 ```bash
-omarchy plugin add https://github.com/Foufou-exe/omarchy-nowplaying.git --enable
+omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 ```
 
 ### Utilisation
@@ -71,8 +71,8 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-nowplaying.git --enable
 | Clic milieu | lecture / pause |
 | Molette | piste suivante / précédente |
 
-- Ouvrir la carte au clavier : `omarchy-shell nowplaying toggle`
-- Retirer de la barre : `omarchy plugin disable thibaut.nowplaying`
+- Ouvrir la carte au clavier : `omarchy-shell limonaire toggle`
+- Retirer de la barre : `omarchy plugin disable thibaut.limonaire`
 
 ### Développement
 

@@ -12,7 +12,7 @@ import "PlayerModel.js" as Model
 
 BarWidget {
   id: root
-  moduleName: "thibaut.nowplaying"
+  moduleName: "thibaut.limonaire"
 
   readonly property var players: Mpris.players ? Mpris.players.values : []
   property string preferredKey: ""
@@ -67,9 +67,9 @@ BarWidget {
 
   onPlayerChanged: if (!player) popupOpen = false
 
-  // `omarchy-shell nowplaying toggle` opens the card, for a key binding.
+  // `omarchy-shell limonaire toggle` opens the card, for a key binding.
   IpcHandler {
-    target: "nowplaying"
+    target: "limonaire"
     function toggle(): void { if (root.hasMedia) root.popupOpen = !root.popupOpen }
   }
 

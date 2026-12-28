@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "id": "thibaut.nowplaying",
-  "name": "Now Playing",
+  "id": "thibaut.limonaire",
+  "name": "Limonaire",
   "version": "0.1.0",
   "author": "thibaut",
   "description": "Phone-style media pill and player card for the bar",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {
-    "displayName": "Now Playing",
+    "displayName": "Limonaire",
     "description": "Phone-style media pill and player card",
     "category": "Media",
     "allowMultiple": false,
