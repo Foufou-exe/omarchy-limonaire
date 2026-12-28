@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "thibaut.nowplaying",
+  "name": "Now Playing",
+  "version": "0.1.0",
+  "author": "thibaut",
+  "description": "Phone-style media pill and player card for the bar",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Now Playing",
+    "description": "Phone-style media pill and player card",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}

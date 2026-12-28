@@ -1,0 +1,90 @@
+const test = require("node:test")
+const assert = require("node:assert/strict")
+const fs = require("node:fs")
+const path = require("node:path")
+const Model = require("../PlayerModel.js")
+
+const player = (over) => Object.assign({ dbusName: "org.mpris.MediaPlayer2.a", trackTitle: "Song", isPlaying: false }, over)
+
+test("the page address names the site", () => {
+  const zen = { identity: "Zen", desktopEntry: "zen" }
+  assert.equal(Model.detectSource({ ...zen, url: "https://www.youtube.com/watch?v=1" }, []), "youtube")
+  assert.equal(Model.detectSource({ ...zen, url: "https://music.youtube.com/watch?v=1" }, []), "youtube")
+  assert.equal(Model.detectSource({ ...zen, url: "https://open.spotify.com/track/1" }, []), "spotify")
+  assert.equal(Model.detectSource({ ...zen, url: "https://example.org/" }, []), "firefox")
+})
+
+test("a lookalike domain is not the site", () => {
+  assert.equal(Model.detectSource({ url: "https://notyoutube.com/x", identity: "Zen" }, []), "firefox")
+  assert.equal(Model.detectSource({ url: "https://youtube.com@evil.example/x", identity: "Zen" }, []), "firefox")
+})
+
+test("without an address the window showing the title decides", () => {
+  const chrome = { identity: "Chrome", title: "Self Care" }
+  const webapp = [{ appId: "chrome-youtube.com__-Default", title: "Self Care" }]
+  const tab = [{ appId: "google-chrome", title: "Self Care - YouTube - Google Chrome" }]
+  const other = [{ appId: "chrome-youtube.com__-Default", title: "Another video" }]
+  assert.equal(Model.detectSource(chrome, webapp), "youtube")
+  assert.equal(Model.detectSource(chrome, tab), "youtube")
+  assert.equal(Model.detectSource(chrome, other), "chrome")
+})
+
+test("the desktop app is recognised by its name", () => {
+  assert.equal(Model.detectSource({ desktopEntry: "spotify" }, []), "spotify")
+})
+
+test("playing beats paused, and the last one started wins", () => {
+  const a = player({ dbusName: "a", isPlaying: true })
+  const b = player({ dbusName: "b", isPlaying: true })
+  const c = player({ dbusName: "c" })
+  assert.equal(Model.pickPlayer([c, a, b], "b"), b)
+  assert.equal(Model.pickPlayer([c, a], "c"), a)
+  assert.equal(Model.pickPlayer([c], ""), c)
+})
+
+test("this computer beats the phone, and a paused phone is hidden", () => {
+  const phone = player({ dbusName: "org.mpris.MediaPlayer2.kdeconnect.x", isPlaying: true })
+  const local = player({ dbusName: "a", isPlaying: true })
+  assert.equal(Model.pickPlayer([phone, local], phone.dbusName), local)
+  assert.equal(Model.pickPlayer([{ ...phone, isPlaying: false }], ""), null)
+})
+
+test("proxies and empty players are ignored", () => {
+  assert.equal(Model.pickPlayer([player({ dbusName: "org.mpris.MediaPlayer2.playerctld" }), player({ trackTitle: "" })], ""), null)
+})
+
+test("times and progress", () => {
+  assert.equal(Model.formatTime(30), "00:30")
+  assert.equal(Model.formatTime(188), "03:08")
+  assert.equal(Model.formatTime(3723), "1:02:03")
+  assert.equal(Model.formatTime(undefined), "00:00")
+  assert.equal(Model.progress(30, 0), 0)
+  assert.equal(Model.progress(300, 200), 1)
+})
+
+test("the output name drops the sound card jargon", () => {
+  assert.equal(Model.deviceLabel("PRO X 2 LIGHTSPEED Analog Stereo"), "PRO X 2 LIGHTSPEED")
+  assert.equal(Model.deviceLabel("HDMI Digital Stereo (IEC958)"), "HDMI")
+  assert.equal(Model.deviceLabel("WH-1000XM5"), "WH-1000XM5")
+})
+
+test("a missing or absurd length hides the seek bar", () => {
+  const timed = { lengthSupported: true, positionSupported: true, length: 188 }
+  assert.equal(Model.usableLength(timed), 188)
+  assert.equal(Model.usableLength({ ...timed, length: 9.2e12 }), 0)
+  assert.equal(Model.usableLength({ ...timed, positionSupported: false }), 0)
+  assert.equal(Model.usableLength(null), 0)
+})
+
+test("player text and cover address are bounded", () => {
+  assert.equal(Model.cleanText("a\nb"), "a b")
+  assert.equal(Model.cleanText("x".repeat(500)).length, 200)
+  assert.equal(Model.safeArtUrl("http://192.168.1.1/x"), "")
+  assert.equal(Model.safeArtUrl("file:///tmp/a.png"), "file:///tmp/a.png")
+})
+
+test("every language has every string", () => {
+  const dir = path.join(__dirname, "..", "i18n")
+  const keys = (file) => Object.keys(JSON.parse(fs.readFileSync(path.join(dir, file)))).sort()
+  for (const file of fs.readdirSync(dir)) assert.deepEqual(keys(file), keys("en.json"), file)
+})
