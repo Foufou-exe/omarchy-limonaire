@@ -1,20 +1,69 @@
 # Now Playing
 
-Pastille et carte média pour la barre [Omarchy](https://omarchy.org), sur le modèle d'un téléphone.
+[English](#now-playing) · [Français](#français)
 
-![La carte ouverte, avec des données d'exemple](preview.png)
+A phone-style media pill and player card for the [Omarchy](https://omarchy.org) bar.
 
-- Pastille : logo du site ou de l'appli, titre qui défile, couleur tirée de la pochette.
-- Carte : pochette en fond, barre de progression à vagues, lecture / pause, suivant, précédent, aléatoire.
-- Lit tout lecteur MPRIS. YouTube est reconnu par l'adresse de la page (Firefox, Zen) ou par le titre de la fenêtre (Chromium).
+![The open card, with demo data](preview.png)
 
-## Installation
+- **Pill:** site or app logo, scrolling title, colour taken from the cover.
+- **Card:** cover as background, wavy progress bar, play / pause, next, previous, shuffle.
+- Works with any MPRIS player. YouTube is recognised by the page address (Firefox, Zen) or by the window title (Chromium).
+
+## Install
 
 ```bash
 omarchy plugin add https://github.com/Foufou-exe/omarchy-nowplaying.git --enable
 ```
 
-## Utilisation
+## Usage
+
+| On the pill | Effect |
+| --- | --- |
+| Click | open the card |
+| Middle click | play / pause |
+| Scroll | next / previous track |
+
+- Open the card from the keyboard: `omarchy-shell nowplaying toggle`
+- Remove it from the bar: `omarchy plugin disable thibaut.nowplaying`
+
+## Development
+
+| File | Role |
+| --- | --- |
+| `BarWidget.qml` | the pill, the choice of player, the actions |
+| `PlayerCard.qml` | the card's content (title, buttons…) |
+| `WaveSeekBar.qml` | the progress bar and its waves |
+| `PlayerPopup.qml` | the card's window |
+| `MarqueeText.qml` | the scrolling title |
+| `PlayerModel.js` | the pure logic: player, site, durations (tested) |
+| `i18n/` | the strings |
+
+```bash
+git config core.hooksPath .githooks   # once after cloning
+./check.sh                            # validates the plugin and runs the tests
+omarchy restart shell                 # applies a change
+```
+
+`check.sh` needs Omarchy and Node.
+
+---
+
+## Français
+
+Pastille et carte média pour la barre [Omarchy](https://omarchy.org), sur le modèle d'un téléphone.
+
+- **Pastille :** logo du site ou de l'appli, titre qui défile, couleur tirée de la pochette.
+- **Carte :** pochette en fond, barre de progression à vagues, lecture / pause, suivant, précédent, aléatoire.
+- Lit tout lecteur MPRIS. YouTube est reconnu par l'adresse de la page (Firefox, Zen) ou par le titre de la fenêtre (Chromium).
+
+### Installation
+
+```bash
+omarchy plugin add https://github.com/Foufou-exe/omarchy-nowplaying.git --enable
+```
+
+### Utilisation
 
 | Geste sur la pastille | Effet |
 | --- | --- |
@@ -25,26 +74,10 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-nowplaying.git --enable
 - Ouvrir la carte au clavier : `omarchy-shell nowplaying toggle`
 - Retirer de la barre : `omarchy plugin disable thibaut.nowplaying`
 
-## Développement
+### Développement
 
-| Fichier | Rôle |
-| --- | --- |
-| `BarWidget.qml` | la pastille, le choix du lecteur, les actions |
-| `PlayerCard.qml` | le contenu de la carte (titre, boutons…) |
-| `WaveSeekBar.qml` | la barre de progression et ses vagues |
-| `PlayerPopup.qml` | la fenêtre de la carte |
-| `MarqueeText.qml` | le titre qui défile |
-| `PlayerModel.js` | la logique pure : lecteur, site, durées (testée) |
-| `i18n/` | les textes |
+Les fichiers et les commandes sont décrits dans la section [Development](#development).
 
-```bash
-git config core.hooksPath .githooks   # une fois après un clone
-./check.sh                            # validation du plugin et tests
-omarchy restart shell                 # applique une modification
-```
+## License / Licence
 
-`check.sh` demande Omarchy et Node.
-
-## Licence
-
-[MIT](LICENSE). `PlayerPopup.qml` est adapté d'Omarchy : voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). `PlayerPopup.qml` is adapted from Omarchy, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
