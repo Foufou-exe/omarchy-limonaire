@@ -12,7 +12,7 @@ import "PlayerModel.js" as Model
 
 BarWidget {
   id: root
-  moduleName: "thibaut.limonaire"
+  moduleName: "foufou-exe.limonaire"
 
   readonly property var players: Mpris.players ? Mpris.players.values : []
   property string preferredKey: ""

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "thibaut.limonaire",
+  "id": "foufou-exe.limonaire",
   "name": "Limonaire",
   "version": "0.1.0",
-  "author": "thibaut",
+  "author": "Foufou-exe",
   "description": "Phone-style media pill and player card for the bar",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },

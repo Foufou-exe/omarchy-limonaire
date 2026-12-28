@@ -25,11 +25,11 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 | Scroll | next / previous track |
 
 - Open the card from the keyboard: `omarchy-shell limonaire toggle`
-- Remove it from the bar: `omarchy plugin disable thibaut.limonaire`
+- Remove it from the bar: `omarchy plugin disable foufou-exe.limonaire`
 
 ### One thing at a time
 
-When a player starts, the plugin pauses the others on this computer (never your phone). To turn that off: `omarchy bar set thibaut.limonaire pauseOthers false --json`.
+When a player starts, the plugin pauses the others on this computer (never your phone). To turn that off: `omarchy bar set foufou-exe.limonaire pauseOthers false --json`.
 
 A browser shows all its tabs as a single player, so pausing one tab when another starts is up to the browser:
 
@@ -81,11 +81,11 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 | Molette | piste suivante / précédente |
 
 - Ouvrir la carte au clavier : `omarchy-shell limonaire toggle`
-- Retirer de la barre : `omarchy plugin disable thibaut.limonaire`
+- Retirer de la barre : `omarchy plugin disable foufou-exe.limonaire`
 
 ### Un seul son à la fois
 
-Quand un lecteur démarre, le plugin met les autres en pause sur cet ordinateur (jamais ton téléphone). Pour le désactiver : `omarchy bar set thibaut.limonaire pauseOthers false --json`.
+Quand un lecteur démarre, le plugin met les autres en pause sur cet ordinateur (jamais ton téléphone). Pour le désactiver : `omarchy bar set foufou-exe.limonaire pauseOthers false --json`.
 
 Un navigateur présente tous ses onglets comme un seul lecteur : mettre un onglet en pause quand un autre démarre dépend donc du navigateur.
 
