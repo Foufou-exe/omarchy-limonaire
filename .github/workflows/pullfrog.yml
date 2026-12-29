@@ -17,19 +17,24 @@ permissions:
 jobs:
   pullfrog:
     runs-on: ubuntu-latest
+    # A review takes a few minutes.
+    timeout-minutes: 15
     permissions:
       id-token: write
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
           persist-credentials: false
       - name: Run agent
-        uses: pullfrog/pullfrog@v0
+        # Pinned: this commit and the code it runs stay as reviewed. Update the SHA by hand.
+        uses: pullfrog/pullfrog/pinned@303a80831433951491e6885a4fdc422582e31606 # v0.1.211
         with:
           prompt: ${{ inputs.prompt }}
+          # The agent may push feature branches, never main, tags or deletions.
+          push: restricted
         env:
           # add at least one provider API key
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
