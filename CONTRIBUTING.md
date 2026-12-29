@@ -27,4 +27,6 @@ omarchy restart shell                 # applies a change
 
 `check.sh` needs Node and ImageMagick 7. Without Omarchy it skips the manifest validation, as on GitHub, where it runs for pull requests to `main`.
 
+The README is in English (`README.md`) and French (`README.fr.md`): change both.
+
 A new language is one file in `i18n/`, named after its Omarchy language code, with every key of `en.json`.
