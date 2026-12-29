@@ -23,7 +23,8 @@ BarWidget {
   // What is drawn. Writable so `omarchy agent look plugin --set` can show any state.
   property string title: player ? Model.cleanText(player.trackTitle) : ""
   property string artist: player ? Model.cleanText(player.trackArtist) : ""
-  property string artUrl: player ? Model.safeArtUrl(player.trackArtUrl) : ""
+  // As the player names it: only `art` opens it, and draws are made from its copy.
+  property string artUrl: player ? String(player.trackArtUrl || "") : ""
   property bool playing: !!player && player.isPlaying
   property string source: player ? Model.detectSource({
     url: player.metadata ? player.metadata["xesam:url"] : "",
@@ -169,10 +170,18 @@ BarWidget {
     onTriggered: root.player.positionChanged()
   }
 
-  // Only the local files the players write can be sampled.
+  Artwork {
+    id: art
+    url: root.artUrl
+    // Only a theme that draws the cover is worth a request.
+    fetchRemote: skin.showCover && (root.popupOpen || popup.visible)
+  }
+
+  // Only covers from a file are sampled, so the pill's colour doesn't change
+  // when a remote one is fetched for the card.
   ColorQuantizer {
     id: quantizer
-    source: root.artUrl.indexOf("file://") === 0 ? root.artUrl : ""
+    source: art.local ? art.source : ""
     depth: 3
     rescaleSize: 48
   }
@@ -272,7 +281,7 @@ BarWidget {
       anchors.fill: parent
       title: root.title
       artist: root.artist
-      artUrl: popup.visible ? root.artUrl : ""
+      artUrl: popup.visible ? art.source : ""
       source: root.source
       deviceName: root.outputName()
       textFont: skin.omarchy ? skin.font : root.textFont

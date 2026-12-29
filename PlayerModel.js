@@ -189,10 +189,34 @@ function deviceLabel(description) {
   return cleanText(description).replace(/ (Analog|Digital) (Stereo|Mono|Surround [\d.]+)( \(IEC958\))?$/, "")
 }
 
-// A player names its own cover: only take schemes that are plainly an image.
-function safeArtUrl(url) {
+// The big services' picture hosts. Whoever runs a player names its cover, so no
+// other address is fetched.
+var ART_HOSTS = [
+  "i.scdn.co", // Spotify
+  "i.ytimg.com", // YouTube
+  "i1.sndcdn.com", // SoundCloud
+  "cdn-images.dzcdn.net", // Deezer
+  "f4.bcbits.com" // Bandcamp
+]
+
+// Where a cover is to be taken from: a file on this computer, or one of those
+// hosts over https. Anything else gives null, and no cover.
+function artJob(url) {
   var text = String(url || "")
-  return /^(file:\/\/|https:\/\/|data:image\/)/i.test(text) ? text : ""
+  if (text.length > 2048 || /[\u0000-\u001f\u007f]/.test(text)) return null
+  var local = /^file:\/\/(\/.*)$/i.exec(text)
+  if (local) {
+    var path = ""
+    try {
+      path = decodeURIComponent(local[1])
+    } catch (error) {
+      return null
+    }
+    return path.indexOf("\u0000") < 0 ? { kind: "file", source: path } : null
+  }
+  var remote = /^https:\/\/([^\/?#]*)/i.exec(text)
+  if (!remote || ART_HOSTS.indexOf(remote[1].toLowerCase()) < 0 || /[\s\\]/.test(text)) return null
+  return { kind: "https", source: text }
 }
 
 function pad(n) {
@@ -223,6 +247,6 @@ if (typeof module !== "undefined") {
     glyph: glyph, fallbackTint: fallbackTint, isProxy: isProxy, isRemote: isRemote,
     pickPlayer: pickPlayer, playersToPause: playersToPause, keyOf: keyOf, hostOf: hostOf, detectSource: detectSource,
     readOptions: readOptions, settingsToSave: settingsToSave, defaultOptions: defaultOptions,
-    cleanText: cleanText, deviceLabel: deviceLabel, safeArtUrl: safeArtUrl, formatTime: formatTime, usableLength: usableLength, progress: progress
+    cleanText: cleanText, deviceLabel: deviceLabel, artJob: artJob, formatTime: formatTime, usableLength: usableLength, progress: progress
   }
 }

@@ -92,8 +92,19 @@ test("a missing or absurd length hides the seek bar", () => {
 test("player text and cover address are bounded", () => {
   assert.equal(Model.cleanText("a\nb"), "a b")
   assert.equal(Model.cleanText("x".repeat(500)).length, 200)
-  assert.equal(Model.safeArtUrl("http://192.168.1.1/x"), "")
-  assert.equal(Model.safeArtUrl("file:///tmp/a.png"), "file:///tmp/a.png")
+})
+
+test("a cover comes from a file or from a known host over https", () => {
+  assert.deepEqual(Model.artJob("file:///tmp/My%20Music/a.png"), { kind: "file", source: "/tmp/My Music/a.png" })
+  const spotify = "https://i.scdn.co/image/ab67616d0000b273"
+  assert.deepEqual(Model.artJob(spotify), { kind: "https", source: spotify })
+  for (const refused of [
+    "", "/tmp/a.png", "file://server/share/a.png", "file:///tmp/%E0%A4%A", "file:///tmp/a%00.png",
+    "http://i.scdn.co/image/a", "https://192.168.1.1/a.png", "https://localhost/a.png",
+    "https://i.scdn.co.evil.example/a", "https://i.scdn.co@evil.example/a", "https://evil.example@i.scdn.co/a",
+    "https://i.scdn.co:8443/a", "https://evil.example\\@i.scdn.co/a", "https://i.scdn.co/a b",
+    "data:image/png;base64,AAAA", "ftp://i.scdn.co/a", "https://i.scdn.co/" + "a".repeat(3000)
+  ]) assert.equal(Model.artJob(refused), null, refused)
 })
 
 test("every language has every string", () => {

@@ -10,6 +10,7 @@ For a bug, say which player and browser you use, your Omarchy version (`omarchy 
 | --- | --- |
 | `BarWidget.qml` | the pill, the choice of player, the actions |
 | `PlayerCard.qml` | the card's content (title, buttons…) |
+| `Artwork.qml`, `artwork.sh` | the checked, size-capped copy of the cover: nothing else opens the player's address |
 | `WaveSeekBar.qml` | the progress bar and its waves |
 | `PlayerPopup.qml` | the card's window |
 | `CustomizeMenu.qml` | the right-click menu |

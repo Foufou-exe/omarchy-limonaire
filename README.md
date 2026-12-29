@@ -72,7 +72,7 @@ omarchy plugin remove foufou-exe.limonaire                            # uninstal
 ## What it touches
 
 - It writes only its own entry in `~/.config/omarchy/shell.json`, with what you pick in the menu.
-- It loads the cover from the address the player gives (a local file, an `https` or a `data:` image), and makes no other network request.
+- The player names its cover, so the plugin never draws from that address. A script copies a local file, or fetches over `https` while the card is open, from Spotify, YouTube, SoundCloud, Deezer or Bandcamp only. It takes a PNG, JPEG or WebP of up to 8 MB within 5 seconds, and writes a copy of at most 1024 px under `$XDG_RUNTIME_DIR`, using `curl` and ImageMagick, both part of Omarchy. Any other address shows no cover. It makes no other network request.
 - It controls your players: play, pause, skip, seek, shuffle.
 - Like every Omarchy plugin, it runs unsandboxed inside the shell. The code is small: read it.
 
@@ -150,7 +150,7 @@ omarchy plugin remove foufou-exe.limonaire                            # désinst
 ### Ce qu'il touche
 
 - Il n'écrit que sa propre entrée dans `~/.config/omarchy/shell.json`, avec tes choix du menu.
-- Il charge la pochette depuis l'adresse donnée par le lecteur (fichier local, image `https` ou `data:`), et ne fait aucune autre requête réseau.
+- C'est le lecteur qui annonce sa pochette : le plugin ne dessine donc jamais depuis cette adresse. Un script copie le fichier local, ou télécharge en `https`, carte ouverte, chez Spotify, YouTube, SoundCloud, Deezer ou Bandcamp seulement. Il accepte un PNG, JPEG ou WebP de 8 Mo au plus en 5 secondes, et écrit une copie de 1024 px au plus sous `$XDG_RUNTIME_DIR`, avec `curl` et ImageMagick, fournis avec Omarchy. Toute autre adresse n'affiche pas de pochette. Aucune autre requête réseau.
 - Il commande tes lecteurs : lecture, pause, piste, position, aléatoire.
 - Comme tout plugin Omarchy, il s'exécute sans bac à sable dans le shell. Le code est court : lis-le.
 
