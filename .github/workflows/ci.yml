@@ -1,0 +1,26 @@
+# Runs ./check.sh on pull requests. Pushes to main are already covered by the
+# pre-push hook, so they don't spend a run.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "preview.*", "LICENSE"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # Debian's Node image ships ImageMagick 7, as Omarchy does: nothing to install.
+    container: node:24-trixie
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: ./check.sh
