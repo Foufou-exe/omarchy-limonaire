@@ -1,5 +1,11 @@
 ## What and why / Quoi et pourquoi
 
+Closes #
+
+## How to test / Comment tester
+
+<!-- Steps, player and browser used. Étapes, lecteur et navigateur utilisés. -->
+
 ## Checks / Vérifications
 
 - [ ] `./check.sh` passes / passe

@@ -61,6 +61,8 @@ A browser shows all its tabs as a single player, so pausing one tab when another
 - **Firefox, Zen:** set `media.audioFocus.management` to `true` in `about:config`.
 - **Chrome, Chromium:** add `AudioFocusEnforcement` to the `--enable-features=` line of `~/.config/chrome-flags.conf` (or `chromium-flags.conf`).
 
+The browser makes no difference between music and a chat: with this on, a Discord voice channel in one tab can pause the music in another. Neither setting has a per-site exception, so open the chat in its own app or in another browser, or leave the setting off.
+
 ## Update and remove
 
 ```bash
@@ -138,6 +140,8 @@ Un navigateur présente tous ses onglets comme un seul lecteur : mettre un ongle
 
 - **Firefox, Zen :** passe `media.audioFocus.management` à `true` dans `about:config`.
 - **Chrome, Chromium :** ajoute `AudioFocusEnforcement` à la ligne `--enable-features=` de `~/.config/chrome-flags.conf` (ou `chromium-flags.conf`).
+
+Le navigateur ne fait pas la différence entre la musique et une discussion : avec ce réglage, un salon vocal Discord dans un onglet peut couper la musique d'un autre. Aucun des deux réglages n'a d'exception par site : ouvre la discussion dans son application ou dans un autre navigateur, ou laisse le réglage désactivé.
 
 ### Mettre à jour, retirer
 
