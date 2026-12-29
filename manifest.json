@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "foufou-exe.limonaire",
   "name": "Limonaire",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": "Foufou-exe",
   "description": "Phone-style now playing pill and player card for Spotify, YouTube and any MPRIS player. Six themes, one sound at a time, no extra packages.",
   "license": "MIT",
