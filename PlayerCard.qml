@@ -145,6 +145,8 @@ Item {
       font.weight: Font.DemiBold
       running: root.animate && root.scrollTitle
       still: !root.scrollTitle
+      // A long title fades where it is cut instead of losing half a letter.
+      fadeText: true
     }
   }
 
@@ -196,7 +198,7 @@ Item {
       visible: root.canShuffle
       round: false
       glyph: "\u{f049d}"
-      ink: root.shuffle ? root.accent : "white"
+      ink: root.shuffle ? root.accent : root.look.ink
       onClicked: root.shuffleRequested()
     }
     CardButton {
