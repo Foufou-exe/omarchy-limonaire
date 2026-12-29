@@ -42,9 +42,36 @@ BarWidget {
   property real lastWheel: 0
   // The bar keeps a tooltip up only while its target says it is hovered. An
   // open card or menu takes its place.
-  readonly property bool tooltipHovered: pointer.containsMouse && !popupOpen && !menuOpen
+  readonly property bool tooltipHovered: hasMedia && pointer.containsMouse && !popupOpen && !menuOpen
   // What was already playing when the widget loaded is left as it is.
   property bool settled: false
+
+  // 1 while there is media. The pill grows in and shrinks away as its room opens
+  // and closes, so the widgets beside it slide over.
+  property real presence: hasMedia ? 1 : 0
+  Behavior on presence {
+    NumberAnimation {
+      duration: Style.duration(420)
+      easing.type: Easing.InOutCubic
+    }
+  }
+
+  // What the pill draws. A player that goes takes its title with it, so the
+  // pill keeps the last one while it leaves. Read once every binding is up to
+  // date: they empty one after the other.
+  property var lastTrack: ({ label: "", source: "media", tint: Model.fallbackTint("media"), playing: false })
+  function remember() {
+    // As text: a colour kept as it is would still follow the one it was read from.
+    if (hasMedia) lastTrack = { label: title || artist, source: source, tint: String(tint), playing: playing }
+  }
+  // At once when media appears, so the pill is never drawn empty.
+  onHasMediaChanged: remember()
+  onTitleChanged: Qt.callLater(remember)
+  onArtistChanged: Qt.callLater(remember)
+  onSourceChanged: Qt.callLater(remember)
+  onTintChanged: Qt.callLater(remember)
+  onPlayingChanged: Qt.callLater(remember)
+  Component.onCompleted: remember()
 
   // Choices made in the menu show at once and are written to shell.json a
   // moment later: each write stalls the shell, so several clicks share one.
@@ -75,6 +102,8 @@ BarWidget {
   // passes left clicks on, only to a widget that has this.
   function triggerPress(button) {
     if (bar) bar.hideTooltip(root)
+    // A pill on its way out has nothing to open.
+    if (!hasMedia) return
     if (button === Qt.MiddleButton) {
       if (player) player.togglePlaying()
     } else if (button === Qt.RightButton) {
@@ -141,7 +170,7 @@ BarWidget {
   Look {
     id: skin
     theme: root.options.theme
-    tint: root.tint
+    tint: root.lastTrack.tint
     barInk: root.bar ? root.bar.barForeground : "white"
     bare: !root.options.pillBackground
   }
@@ -199,13 +228,16 @@ BarWidget {
     rescaleSize: 48
   }
 
-  visible: hasMedia
-  implicitWidth: !hasMedia ? 0 : vertical ? barSize : pill.width + Style.space(8)
-  implicitHeight: !hasMedia ? 0 : vertical ? pill.height + Style.space(8) : barSize
+  visible: presence > 0
+  implicitWidth: presence === 0 ? 0 : vertical ? barSize : Math.round((pill.width + Style.space(8)) * presence)
+  implicitHeight: presence === 0 ? 0 : vertical ? Math.round((pill.height + Style.space(8)) * presence) : barSize
 
   Rectangle {
     id: pill
     anchors.centerIn: parent
+    // As small as the room it has left, so it never covers a neighbour.
+    scale: root.presence
+    opacity: root.presence
     height: Math.min(root.barSize - 4, Style.space(22))
     // Without a background, the spacing is that of the bar's other widgets.
     width: root.vertical ? height : row.width + Style.space(skin.bare ? 8 : 18)
@@ -223,7 +255,7 @@ BarWidget {
       Text {
         anchors.verticalCenter: parent.verticalCenter
         textFormat: Text.PlainText
-        text: Model.glyph(root.source)
+        text: Model.glyph(root.lastTrack.source)
         color: skin.pillInk
         font.family: Style.font.family
         font.pixelSize: Style.font.title
@@ -235,7 +267,7 @@ BarWidget {
         // Inside the pill's rim, so the fade doesn't paint over it.
         height: parent.height - 4
         anchors.verticalCenter: parent.verticalCenter
-        text: root.title || root.artist
+        text: root.lastTrack.label
         color: skin.pillInk
         font.family: skin.omarchy ? skin.font : root.textFont
         font.pixelSize: Style.font.body
@@ -244,7 +276,7 @@ BarWidget {
         fadeColor: pill.color.a < 0.99 ? "transparent" : pill.color
         fadeText: pill.color.a < 0.99
         still: !root.options.scrollTitle
-        running: root.options.scrollTitle && root.playing && !root.popupOpen && !root.underFullscreen
+        running: root.options.scrollTitle && root.lastTrack.playing && root.presence > 0 && !root.popupOpen && !root.underFullscreen
           && !!root.bar && !root.bar.barHidden && !root.bar.sessionLocked
       }
     }
