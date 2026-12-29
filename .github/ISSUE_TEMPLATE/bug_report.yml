@@ -1,0 +1,46 @@
+name: Bug report / Signaler un bug
+description: Something is broken or looks wrong. English ou français.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Que s'est-il passé ?
+      description: A screenshot or a short video helps a lot. Une capture ou une courte vidéo aide beaucoup.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Qu'attendais-tu ?
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: Player and browser / Lecteur et navigateur
+      placeholder: Spotify, YouTube in Zen, mpv…
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Limonaire version
+      description: "`jq -r .version ~/.config/omarchy/plugins/foufou-exe.limonaire/manifest.json`"
+    validations:
+      required: true
+  - type: input
+    id: omarchy-version
+    attributes:
+      label: Omarchy version
+      description: "`omarchy version`"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >-
+        `journalctl --user -b | grep -i limonaire`. Logs are public here: remove names,
+        paths and anything personal. Les logs sont publics : retire tout ce qui est personnel.
+      render: text

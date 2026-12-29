@@ -1,0 +1,14 @@
+name: Idea / Proposer une idée
+description: A feature, a theme, a player, a language. English ou français.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like? / Que voudrais-tu ?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it change for you? / Qu'est-ce que ça changerait pour toi ?
