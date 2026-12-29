@@ -11,6 +11,7 @@
   "theme": "Theme",
   "dark": "Dark",
   "barColor": "Progress bar colour",
+  "pillBackground": "Pill background",
   "scrollTitle": "Scrolling title",
   "waves": "Waves on the progress bar",
   "pauseOthers": "Pause other players",
@@ -18,5 +19,6 @@
   "light": "Light",
   "omarchy": "Omarchy",
   "glassDark": "Liquid Glass dark",
-  "glassLight": "Liquid Glass light"
+  "glassLight": "Liquid Glass light",
+  "help": "Left click: show the player\nRight click: customize\nMiddle click: play / pause\nScroll: change track"
 }

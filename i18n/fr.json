@@ -11,6 +11,7 @@
   "theme": "Thème",
   "dark": "Sombre",
   "barColor": "Couleur de la progression",
+  "pillBackground": "Fond de la pastille",
   "scrollTitle": "Titre qui défile",
   "waves": "Vagues sur la progression",
   "pauseOthers": "Couper les autres lecteurs",
@@ -18,5 +19,6 @@
   "light": "Clair",
   "omarchy": "Omarchy",
   "glassDark": "Liquid Glass sombre",
-  "glassLight": "Liquid Glass clair"
+  "glassLight": "Liquid Glass clair",
+  "help": "Clic gauche : voir le lecteur\nClic droit : personnaliser\nClic milieu : lecture / pause\nMolette : changer de piste"
 }

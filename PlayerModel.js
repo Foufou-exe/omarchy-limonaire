@@ -29,6 +29,7 @@ var OPTIONS = {
   titleSize: ["normal", "icon", "short", "long"],
   theme: ["cover", "dark", "light", "omarchy", "glassDark", "glassLight"],
   barColor: ["theme", "cover"],
+  pillBackground: [true, false],
   scrollTitle: [true, false],
   waves: [true, false],
   pauseOthers: [true, false]

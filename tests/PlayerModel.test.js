@@ -111,6 +111,13 @@ test("menu choices: unsaved beats saved beats default, nonsense is ignored", () 
   assert.deepEqual(Model.readOptions(undefined, {}), Model.defaultOptions())
 })
 
+test("the pill background is on unless turned off", () => {
+  assert.equal(Model.readOptions({}, {}).pillBackground, true)
+  assert.equal(Model.readOptions({ pillBackground: "false" }, {}).pillBackground, false)
+  assert.deepEqual(Model.settingsToSave({ id: "x" }, { pillBackground: false }), { pillBackground: false })
+  assert.deepEqual(Model.settingsToSave({ pillBackground: false }, { pillBackground: true }), {})
+})
+
 test("saving keeps unknown keys and leaves defaults out", () => {
   const saved = { id: "x", mine: 1, titleSize: "long", waves: false }
   assert.deepEqual(Model.settingsToSave(saved, { titleSize: "normal", theme: "glassDark" }),

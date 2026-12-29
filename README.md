@@ -32,6 +32,7 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 | Middle click | play / pause |
 | Scroll | next / previous track |
 
+- Hovering the pill shows what each click does.
 - Open the card from the keyboard: `omarchy-shell limonaire toggle`
 - Open the menu from the keyboard: `omarchy-shell limonaire customize`
 - Remove it from the bar: `omarchy plugin disable foufou-exe.limonaire`
@@ -44,7 +45,9 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 | Theme | Cover (the default), Dark, Light, Omarchy, Liquid Glass dark, Liquid Glass light |
 | Title on the bar | icon only, short, normal, long |
 | Progress bar colour | the theme's, or the cover's |
-| Switches | scrolling title, waves, pause the other players |
+| Switches | pill background, scrolling title, waves, pause the other players |
+
+Turn the pill background off to keep only the icon and the title on the bar, in the bar's own text colour, for a bar that already draws its own backgrounds. The card keeps its theme.
 
 Only the Cover theme shows the cover behind the card. Omarchy follows your desktop theme's colours, font and corners. The Liquid Glass card is see-through only when your desktop theme's own popups are (such a theme blurs what is behind them); otherwise it stays nearly opaque, so what is behind never competes with the text.
 
@@ -111,6 +114,7 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 | Clic milieu | lecture / pause |
 | Molette | piste suivante / précédente |
 
+- Au survol, la pastille rappelle ce que fait chaque clic.
 - Ouvrir la carte au clavier : `omarchy-shell limonaire toggle`
 - Ouvrir le menu au clavier : `omarchy-shell limonaire customize`
 - Retirer de la barre : `omarchy plugin disable foufou-exe.limonaire`
@@ -123,7 +127,9 @@ omarchy plugin add https://github.com/Foufou-exe/omarchy-limonaire.git --enable
 | Thème | Pochette (par défaut), Sombre, Clair, Omarchy, Liquid Glass sombre, Liquid Glass clair |
 | Titre dans la barre | icône seule, court, normal, long |
 | Couleur de la progression | celle du thème, ou celle de la pochette |
-| Interrupteurs | titre qui défile, vagues, couper les autres lecteurs |
+| Interrupteurs | fond de la pastille, titre qui défile, vagues, couper les autres lecteurs |
+
+Sans le fond de la pastille, il ne reste que l'icône et le titre sur la barre, dans la couleur de texte de la barre : pratique quand la barre dessine déjà ses propres fonds. La carte garde son thème.
 
 Seul le thème Pochette affiche la pochette derrière la carte. Omarchy reprend les couleurs, la police et les coins du thème de ton bureau. La carte Liquid Glass n'est transparente que si les fenêtres volantes du thème du bureau le sont aussi (un tel thème floute ce qui est derrière) ; sinon elle reste quasi opaque, pour que rien derrière ne gêne la lecture.
 

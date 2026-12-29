@@ -11,6 +11,9 @@ QtObject {
   // The cover's darkened tone, and the bar's text colour.
   property color tint: "#3c3c40"
   property color barInk: "white"
+  // No pill at all: the icon and title sit straight on the bar, like its other
+  // widgets. The card is not affected.
+  property bool bare: false
 
   readonly property bool omarchy: theme === "omarchy"
   readonly property bool glass: theme === "glassDark" || theme === "glassLight"
@@ -48,14 +51,16 @@ QtObject {
   readonly property real buttonFill: light ? 0.07 : 0.12
 
   // ---- pill: it sits on the bar, so it stays opaque enough on any bar
-  readonly property color pill: theme === "dark" ? "#1c1c1e"
+  readonly property color pill: bare ? "transparent"
+    : theme === "dark" ? "#1c1c1e"
     : theme === "light" ? "#f2f2f7"
     : theme === "glassDark" ? Qt.rgba(0.11, 0.11, 0.12, 0.72)
     : theme === "glassLight" ? Qt.rgba(1, 1, 1, 0.82)
     : omarchy ? fade(barInk, 0.10)
     : tint
-  readonly property color pillInk: omarchy ? barInk : light ? "#1c1c1e" : theme === "cover" ? "white" : "#f5f5f7"
-  readonly property color pillRim: glass ? Qt.rgba(1, 1, 1, light ? 0.95 : 0.38)
+  readonly property color pillInk: bare || omarchy ? barInk : light ? "#1c1c1e" : theme === "cover" ? "white" : "#f5f5f7"
+  readonly property color pillRim: bare ? "transparent"
+    : glass ? Qt.rgba(1, 1, 1, light ? 0.95 : 0.38)
     : theme === "dark" ? Qt.rgba(1, 1, 1, 0.14)
     : theme === "light" ? Qt.rgba(0, 0, 0, 0.12)
     : omarchy ? fade(barInk, 0.22)

@@ -39,6 +39,9 @@ BarWidget {
   property bool popupOpen: false
   property bool menuOpen: false
   property real lastWheel: 0
+  // The bar keeps a tooltip up only while its target says it is hovered. An
+  // open card or menu takes its place.
+  readonly property bool tooltipHovered: pointer.containsMouse && !popupOpen && !menuOpen
   // What was already playing when the widget loaded is left as it is.
   property bool settled: false
 
@@ -126,6 +129,7 @@ BarWidget {
     theme: root.options.theme
     tint: root.tint
     barInk: root.bar ? root.bar.barForeground : "white"
+    bare: !root.options.pillBackground
   }
 
   Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
@@ -181,7 +185,8 @@ BarWidget {
     id: pill
     anchors.centerIn: parent
     height: Math.min(root.barSize - 4, Style.space(22))
-    width: root.vertical ? height : row.width + Style.space(18)
+    // Without a background, the spacing is that of the bar's other widgets.
+    width: root.vertical ? height : row.width + Style.space(skin.bare ? 8 : 18)
     radius: skin.pillRadius < 0 ? height / 2 : Math.min(skin.pillRadius, height / 2)
     color: skin.pill
     border.width: skin.pillRim.a > 0 ? 1 : 0
@@ -213,8 +218,9 @@ BarWidget {
         font.family: skin.omarchy ? skin.font : root.textFont
         font.pixelSize: Style.font.body
         font.weight: Font.DemiBold
-        // A fade can't hide text behind a see-through pill.
+        // Over a see-through pill there is no colour to fade into.
         fadeColor: pill.color.a < 0.99 ? "transparent" : pill.color
+        fadeText: pill.color.a < 0.99
         still: !root.options.scrollTitle
         running: root.options.scrollTitle && root.playing && !root.popupOpen && !root.underFullscreen
           && !!root.bar && !root.bar.barHidden && !root.bar.sessionLocked
@@ -223,10 +229,15 @@ BarWidget {
   }
 
   MouseArea {
+    id: pointer
     anchors.fill: parent
+    hoverEnabled: true
+    onEntered: if (root.bar) root.bar.showTooltip(root, strings.t("help"))
+    onExited: if (root.bar) root.bar.hideTooltip(root)
     cursorShape: Qt.PointingHandCursor
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
     onClicked: function(mouse) {
+      if (root.bar) root.bar.hideTooltip(root)
       if (mouse.button === Qt.MiddleButton) {
         if (root.player) root.player.togglePlaying()
       } else if (mouse.button === Qt.RightButton) {

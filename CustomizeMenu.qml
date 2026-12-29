@@ -91,6 +91,7 @@ PopupCard {
 
     PanelSeparator { width: parent.width }
 
+    Switch { name: "pillBackground" }
     Switch { name: "scrollTitle" }
     Switch { name: "waves" }
     Switch { name: "pauseOthers" }
