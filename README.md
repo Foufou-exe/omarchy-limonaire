@@ -78,7 +78,7 @@ omarchy plugin remove foufou-exe.limonaire                            # uninstal
 
 ## Status
 
-New. Tested on Omarchy 4.6.3 with the bar horizontal. Something broken, or an idea? [Open an issue](https://github.com/Foufou-exe/omarchy-limonaire/issues). To change the code, see [CONTRIBUTING.md](CONTRIBUTING.md). Enjoying it? [Sponsor its development](https://github.com/sponsors/Foufou-exe).
+New. Tested on Omarchy 4.6.3 with the bar horizontal. Something broken, or an idea? [Open an issue](https://github.com/Foufou-exe/omarchy-limonaire/issues). To change the code, see [CONTRIBUTING.md](CONTRIBUTING.md). Enjoying it? [Buy me a coffee](https://buymeacoffee.com/thibautmaue).
 
 A *limonaire* is the French mechanical organ that played at fairgrounds.
 
@@ -156,7 +156,7 @@ omarchy plugin remove foufou-exe.limonaire                            # désinst
 
 ### État
 
-Nouveau. Testé sur Omarchy 4.6.3 avec la barre horizontale. Un bug, une idée ? [Ouvre une issue](https://github.com/Foufou-exe/omarchy-limonaire/issues). Il te plaît ? [Soutiens son développement](https://github.com/sponsors/Foufou-exe).
+Nouveau. Testé sur Omarchy 4.6.3 avec la barre horizontale. Un bug, une idée ? [Ouvre une issue](https://github.com/Foufou-exe/omarchy-limonaire/issues). Il te plaît ? [Offre-moi un café](https://buymeacoffee.com/thibautmaue).
 
 ## License / Licence
 
