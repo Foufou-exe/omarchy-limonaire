@@ -2,6 +2,7 @@
 // is full-bleed with large corners, so this keeps PopupCard's anchoring and
 // dismissal around a bare surface. Adapted from Omarchy's Ui/PopupCard.qml (MIT).
 import QtQuick
+import QtQuick.Window
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Widgets
@@ -32,6 +33,29 @@ PopupWindow {
   mask: Region { item: root.open ? surface : null }
   implicitWidth: cardWidth
   implicitHeight: cardHeight
+
+  // The window takes a moment to reach the screen, and starts at another scale
+  // than the bar's before settling on it, redrawing each time. The card starts
+  // to grow once a frame is out at the right scale, or the animation would be
+  // over unseen or freeze halfway.
+  property bool presented: false
+  onVisibleChanged: if (!visible) presented = false
+
+  Connections {
+    target: root.visible && !root.presented ? surface.Window.window : null
+    function onFrameSwapped() {
+      if (!root.open) return
+      if (root.anchorWindow && Math.abs(root.devicePixelRatio - root.anchorWindow.devicePixelRatio) > 0.01) return
+      root.presented = true
+    }
+  }
+
+  // In case no such frame is reported.
+  Timer {
+    interval: 250
+    running: root.open && !root.presented
+    onTriggered: root.presented = true
+  }
 
   onOpenChanged: {
     if (!bar) return
@@ -85,17 +109,18 @@ PopupWindow {
     radius: root.cardRadius
     color: root.surfaceColor
 
-    property real shown: root.open ? 1 : 0
+    // Grows out of the pill as it fades in, and goes back faster.
+    property real shown: root.open && root.presented ? 1 : 0
     Behavior on shown {
       id: showing
       NumberAnimation {
-        duration: Style.duration(showing.targetValue > 0 ? 180 : 120)
+        duration: Style.duration(showing.targetValue > 0 ? 260 : 140)
         easing.type: Easing.Bezier
         easing.bezierCurve: Style.easeOut
       }
     }
     opacity: shown
-    scale: 0.97 + 0.03 * shown
+    scale: 0.88 + 0.12 * shown
     transformOrigin: !root.bar || root.bar.position === "top" ? Item.Top
       : root.bar.position === "bottom" ? Item.Bottom
       : root.bar.position === "left" ? Item.Left : Item.Right

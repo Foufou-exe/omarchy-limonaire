@@ -72,12 +72,27 @@ Item {
     }
   }
 
-  SizedImage {
+  // The cover fills the card and is cut at its edges. The window changes scale
+  // as it appears, which reads the picture again: the one already there stays up
+  // meanwhile, so the card neither blinks nor stalls.
+  Item {
     anchors.fill: parent
-    crop: true
-    cache: false
+    clip: true
     visible: root.look.showCover
-    url: root.look.showCover ? root.artUrl : ""
+
+    Image {
+      readonly property real cover: implicitWidth > 0 && implicitHeight > 0
+        ? Math.max(parent.width / implicitWidth, parent.height / implicitHeight) : 0
+      anchors.centerIn: parent
+      width: implicitWidth * cover
+      height: implicitHeight * cover
+      source: root.look.showCover ? root.artUrl : ""
+      // A bound the file is only ever shrunk to, keeping its shape.
+      sourceSize: Qt.size(1024, 1024)
+      asynchronous: true
+      cache: false
+      retainWhileLoading: true
+    }
   }
 
   Rectangle {

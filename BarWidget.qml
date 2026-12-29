@@ -71,6 +71,19 @@ BarWidget {
     menuOpen = !menuOpen
   }
 
+  // The bar lays its own click area over each widget. It shows the hand, and
+  // passes left clicks on, only to a widget that has this.
+  function triggerPress(button) {
+    if (bar) bar.hideTooltip(root)
+    if (button === Qt.MiddleButton) {
+      if (player) player.togglePlaying()
+    } else if (button === Qt.RightButton) {
+      toggleMenu()
+    } else {
+      toggleCard()
+    }
+  }
+
   function choose(changes) {
     unsaved = Object.assign({}, unsaved, changes)
     saveTimer.restart()
@@ -245,16 +258,7 @@ BarWidget {
     onExited: if (root.bar) root.bar.hideTooltip(root)
     cursorShape: Qt.PointingHandCursor
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
-    onClicked: function(mouse) {
-      if (root.bar) root.bar.hideTooltip(root)
-      if (mouse.button === Qt.MiddleButton) {
-        if (root.player) root.player.togglePlaying()
-      } else if (mouse.button === Qt.RightButton) {
-        root.toggleMenu()
-      } else {
-        root.toggleCard()
-      }
-    }
+    onClicked: function(mouse) { root.triggerPress(mouse.button) }
     onWheel: function(wheel) {
       // A touchpad sends a burst of events for one gesture.
       var now = Date.now()
@@ -281,7 +285,8 @@ BarWidget {
       anchors.fill: parent
       title: root.title
       artist: root.artist
-      artUrl: popup.visible ? art.source : ""
+      // The copy is always local: decoded ahead, so the card opens with it.
+      artUrl: art.source
       source: root.source
       deviceName: root.outputName()
       textFont: skin.omarchy ? skin.font : root.textFont
